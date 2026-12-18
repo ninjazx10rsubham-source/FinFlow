@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinFlow — Personal Finance &amp; Budget Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">FF</div>
+        <div>
+          <h1>FinFlow</h1>
+          <p>Personal Finance &amp; Budget Analytics</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <label class="inline-select">
+          <span>Currency</span>
+          <select id="currencySelect" aria-label="Select currency">
+            <option value="$">USD ($)</option>
+            <option value="৳">BDT (৳)</option>
+            <option value="€">EUR (€)</option>
+            <option value="£">GBP (£)</option>
+          </select>
+        </label>
+        <button class="btn btn-secondary" id="exportCsvBtn" type="button">Export CSV</button>
+        <button class="btn btn-secondary" id="resetDemoBtn" type="button">Reset Demo</button>
+      </div>
+    </header>
+
+    <section class="kpi-grid" aria-label="Financial summary">
+      <article class="kpi-card">
+        <span class="kpi-label">Net Balance</span>
+        <strong class="kpi-value" id="netBalance">$0.00</strong>
+        <span class="kpi-sub" id="savingsRate">Savings rate: 0%</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Total Income</span>
+        <strong class="kpi-value positive" id="totalIncome">$0.00</strong>
+        <span class="kpi-sub" id="incomeCount">0 entries</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Total Expenses</span>
+        <strong class="kpi-value negative" id="totalExpense">$0.00</strong>
+        <span class="kpi-sub" id="expenseCount">0 entries</span>
+      </article>
+      <article class="kpi-card">
+        <div class="budget-head">
+          <span class="kpi-label">Monthly Budget Limit</span>
+          <button class="link-btn" id="editBudgetBtn" type="button">Edit</button>
+        </div>
+        <strong class="kpi-value" id="budgetStatus">$0 / $0</strong>
+        <div class="budget-bar">
+          <div class="budget-fill" id="budgetFill"></div>
+        </div>
+      </article>
+    </section>
+
+    <main class="main-grid">
+      <section class="panel form-panel">
+        <h2>Add Transaction</h2>
+        <form id="txForm">
+          <div class="type-toggle" role="group" aria-label="Transaction type">
+            <button type="button" class="toggle-btn active" data-type="expense">Expense</button>
+            <button type="button" class="toggle-btn" data-type="income">Income</button>
+          </div>
+          <input type="hidden" id="txType" value="expense" />
+
+          <label class="field">
+            <span>Description</span>
+            <input type="text" id="txTitle" required maxlength="60" placeholder="e.g., Cloud Hosting, Salary" />
+          </label>
+
+          <div class="field-row">
+            <label class="field">
+              <span>Amount</span>
+              <input type="number" id="txAmount" required min="0.01" step="0.01" placeholder="0.00" />
+            </label>
+            <label class="field">
+              <span>Date</span>
+              <input type="date" id="txDate" required />
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Category</span>
+            <select id="txCategory"></select>
+          </label>
+
+          <button type="submit" class="btn btn-primary full-width">Add Entry</button>
+        </form>
+      </section>
+
+      <section class="panel chart-panel">
+        <div class="panel-head">
+          <h2>Expense Breakdown</h2>
+          <span class="muted" id="chartTotalLabel">Total: $0.00</span>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="donutCanvas" width="240" height="240" aria-label="Expense category breakdown chart"></canvas>
+          <ul class="legend" id="chartLegend"></ul>
+        </div>
+      </section>
+
+      <section class="panel ledger-panel">
+        <div class="panel-head">
+          <h2>Transaction Ledger</h2>
+          <div class="ledger-filters">
+            <input type="search" id="searchTx" placeholder="Search..." autocomplete="off" />
+            <select id="filterType" aria-label="Filter type">
+              <option value="all">All Types</option>
+              <option value="income">Income</option>
+              <option value="expense">Expense</option>
+            </select>
+            <select id="filterCategory" aria-label="Filter category">
+              <option value="all">All Categories</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Description</th>
+                <th>Category</th>
+                <th class="right">Amount</th>
+                <th class="right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="txTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script defer src="app.js"></script>
+</body>
+</html>
